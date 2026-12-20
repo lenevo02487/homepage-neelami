@@ -501,11 +501,21 @@
     @keyframes throneGlow {0%,100%{box-shadow:0 0 18px rgba(245,197,24,.25)}50%{box-shadow:0 0 42px rgba(245,197,24,.55)}}
     @keyframes coinFall {0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(105vh) rotate(540deg)}}
     @keyframes pulseBtn {0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-    .winner-logo-wrap img, .winner-logo-wrap .crown-emoji {animation:floatCrown 3s ease-in-out infinite}
     h1 {background:linear-gradient(90deg,#f9e27d,#d4af37,#fff3b0,#d4af37);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldShine 4s linear infinite}
     #submitBidBtn {animation:pulseBtn 1.8s ease-in-out infinite}
     .coin {position:fixed;top:-40px;z-index:1;pointer-events:none;animation:coinFall linear infinite;opacity:.85}
     @media (prefers-reduced-motion: reduce){.coin{display:none}*{animation:none!important}}
+
+    /* ===== NEON + GLOWING RING ===== */
+    @keyframes ringGlow {0%,100%{box-shadow:0 0 0 3px rgba(245,197,24,.9),0 0 22px 6px rgba(245,197,24,.55),0 0 55px 14px rgba(245,197,24,.25)}50%{box-shadow:0 0 0 3px rgba(255,233,140,1),0 0 34px 12px rgba(245,197,24,.85),0 0 80px 24px rgba(245,197,24,.4)}}
+    @keyframes neonPulse {0%,100%{text-shadow:0 0 6px rgba(245,197,24,.65),0 0 18px rgba(245,197,24,.35)}50%{text-shadow:0 0 12px rgba(255,233,140,.95),0 0 30px rgba(245,197,24,.6),0 0 46px rgba(245,197,24,.35)}}
+    @keyframes wiggle {0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+    .winner-logo-wrap {border-radius:50%;animation:ringGlow 2.2s ease-in-out infinite}
+    .winner-logo-wrap img {animation:none!important}
+    h1,h2,.section-title,.board-value,.wall-name {animation:neonPulse 2.6s ease-in-out infinite}
+    .section-title {display:inline-block;animation:neonPulse 2.6s ease-in-out infinite,wiggle 3.4s ease-in-out infinite}
+    .board-label,.form-hint,label {text-shadow:0 0 8px rgba(245,197,24,.35)}
+    .btn-gold {box-shadow:0 0 18px rgba(245,197,24,.45)}
   </style>
 </head>
 <body>
