@@ -558,6 +558,14 @@
     </section>
 
     <!-- 6. BOLI FORM (FORMSUBMIT AJAX) -->
+    <!-- LIVE LEADERBOARD -->
+    <section class="card" aria-label="Live Leaderboard">
+      <h2 class="section-title">🏆 Live Leaderboard</h2>
+      <p class="section-sub">Highest bid on top. Place your bid and watch your name climb — whoever is on top at 9 PM becomes King!</p>
+      <div id="leaderboardList"></div>
+      <p class="form-hint" id="leaderboardUpdated"></p>
+    </section>
+
     <section class="card" id="bidSection" aria-label="Bid Form">
       <h2 class="section-title">Place Your Bid</h2>
       <p class="section-sub">Bidding is 100% free. Only if you win will we send a UPI payment link on Instagram.</p>
@@ -712,6 +720,10 @@
       winnerLink: "https://instagram.com/kahani.wala.toons",
       currentBid: 10,
       currentBidder: "Abhishek Phukan",
+      bids: [
+        { name: "Abhishek Phukan", bid: 10, time: "20 Dec, 10:25 PM" }
+      ],
+      bidsUpdated: "20 Dec, 10:25 PM IST",
       pastWinners: [
         // Example:
         // { name: "Aarav Sharma", date: "19 Dec", bid: 750 }
@@ -984,6 +996,21 @@
           prev.style.display = "block";
         } else { prev.style.display = "none"; }
       });
+    })();
+
+    (function renderLeaderboard() {
+      const list = document.getElementById("leaderboardList");
+      if (!list) return;
+      const bids = (CONFIG.bids || []).slice().sort((a,b) => b.bid - a.bid);
+      if (!bids.length) { list.innerHTML = '<p class="section-sub">No bids yet — be the first King!</p>'; return; }
+      const medals = ["👑","🥈","🥉"];
+      list.innerHTML = bids.map((b,i) =>
+        '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;margin:8px 0;border:1px solid ' + (i===0 ? '#f5c518' : '#333') + ';border-radius:12px;background:' + (i===0 ? 'rgba(245,197,24,.12)' : 'rgba(255,255,255,.03)') + '">' +
+        '<div style="font-weight:' + (i===0 ? '800' : '600') + '">' + (medals[i] || ('#' + (i+1))) + ' ' + b.name + (i===0 ? ' <span style="color:#f5c518">— Leading!</span>' : '') + '<div style="font-size:.8em;opacity:.65;font-weight:400">' + (b.time || '') + '</div></div>' +
+        '<div style="font-size:1.25em;font-weight:800;color:#f5c518">₹' + Number(b.bid).toLocaleString('en-IN') + '</div></div>'
+      ).join('');
+      const upd = document.getElementById("leaderboardUpdated");
+      if (upd && CONFIG.bidsUpdated) upd.textContent = "Last updated: " + CONFIG.bidsUpdated + " • Bids are updated as they come in.";
     })();
     /* ================= 6. BOLI FORM SUBMIT (FORMSUBMIT AJAX) ================= */
     (function setupBidForm() {
