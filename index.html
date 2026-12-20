@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homepage Ki Neelami — Aaj Ka Raja</title>
+  <style>
+    /* ================= DARK ROYAL GOLD THEME VARIABLES ================= */
+    :root {
+      --bg-deep: #09080c;
+      --bg-card: #131118;
+      --bg-card-2: #1a1622;
+      --gold: #d4af37;
+      --gold-bright: #f9e27d;
+      --gold-dark: #9c7a19;
+      --text-main: #f8f5ec;
+      --text-muted: #b5ad98;
+      --red-royal: #b81d24;
+      --red-dark: #5e0b10;
+      --green-ok: #2ecc71;
+      --radius: 16px;
+      --shadow-gold: 0 8px 30px rgba(212, 175, 55, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 48%),
+        var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ================= 1. TOP MODE TAG (PUBLIC / BRAND) ================= */
+    .mode-tag {
+      width: 100%;
+      text-align: center;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      border-bottom: 2px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .mode-tag.mode-public {
+      background: linear-gradient(90deg, #121016, #271f0e, #121016);
+      color: var(--gold-bright);
+    }
+    .mode-tag.mode-brand {
+      background: linear-gradient(90deg, #6e0d15, #b81d24, #d4af37);
+      color: #ffffff;
+      border-bottom-color: var(--gold-bright);
+      box-shadow: 0 4px 18px rgba(184, 29, 36, 0.45);
+    }
+
+    /* ================= CONTAINER ================= */
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* ================= 2. HERO TITLE ================= */
+    .hero {
+      text-align: center;
+      padding: 18px 8px 24px;
+    }
+    .hero-crown {
+      font-size: 46px;
+      line-height: 1;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 0 14px rgba(249, 226, 125, 0.45));
+    }
+    .hero h1 {
+      font-size: clamp(32px, 8vw, 52px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.08;
+      background: linear-gradient(135deg, #fff6d1 0%, #f9e27d 35%, #d4af37 70%, #a67f17 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .hero-sub strong {
+      color: var(--gold-bright);
+    }
+
+    /* ================= SHARED CARD STYLE ================= */
+    .card {
+      background: linear-gradient(170deg, var(--bg-card-2), var(--bg-card));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-gold);
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-align: center;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    /* ================= 3. AAJ KA RAJA TAKHT ================= */
+    .throne-card {
+      text-align: center;
+      border: 2px solid var(--gold);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.2), transparent 60%),
+        linear-gradient(180deg, #1b1624, #0f0d14);
+      position: relative;
+      overflow: hidden;
+    }
+    .throne-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .winner-logo-wrap {
+      margin: 0 auto 14px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: #0d0b11;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .winner-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .winner-logo-placeholder {
+      font-size: 38px;
+    }
+    .winner-name {
+      font-size: clamp(26px, 6.5vw, 38px);
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+    .winner-msg {
+      font-size: 15px;
+      color: #e8dfc8;
+      max-width: 520px;
+      margin: 0 auto 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 340px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #f9e27d, #b8860b);
+      color: #0b0a0e;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold);
+      margin-top: 10px;
+    }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #1ea952, #25d366);
+      color: #072112;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.28);
+    }
+
+    /* ================= 4. LIVE BID BOARD & TIMER ================= */
+    .board-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .board-box {
+      background: #0e0c13;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+    .board-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .board-value {
+      font-size: clamp(24px, 6vw, 34px);
+      font-weight: 900;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+    .board-sub {
+      font-size: 12px;
+      color: #ddd6c5;
+      margin-top: 6px;
+      word-break: break-word;
+    }
+    .timer-value {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+
+    /* ================= 5. FARMAAN POSTER BUTTON AREA ================= */
+    .farmaan-area {
+      text-align: center;
+      margin-top: 14px;
+    }
+    .farmaan-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* ================= 6. BID FORM ================= */
+    .bid-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: #0b0a0f;
+      color: #ffffff;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+    .field textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .form-status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .form-status.success {
+      display: block;
+      background: rgba(46, 204, 113, 0.14);
+      border: 1px solid #2ecc71;
+      color: #7ef0ab;
+    }
+    .form-status.error {
+      display: block;
+      background: rgba(231, 76, 60, 0.15);
+      border: 1px solid #e74c3c;
+      color: #ff9c92;
+    }
+
+    /* ================= 7. HOW IT WORKS (3 STEPS) ================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .step-box {
+      background: #0f0d14;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #0b0a0e;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-box h3 {
+      font-size: 15px;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .step-box p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ================= 8. BRAND BOX ================= */
+    .brand-box {
+      background: linear-gradient(135deg, rgba(184, 29, 36, 0.28), rgba(212, 175, 55, 0.14));
+      border: 1.5px solid var(--gold);
+      text-align: center;
+    }
+    .brand-box h2 {
+      font-size: 21px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .brand-box p {
+      font-size: 14px;
+      color: #f0e8d2;
+      margin-bottom: 14px;
+    }
+
+    /* ================= 9. RULES LIST ================= */
+    .rules-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rules-list li {
+      background: #0e0c13;
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #ece4cf;
+    }
+
+    /* ================= 10 & 11. PAST WINNERS & BHAGODA WALL ================= */
+    .wall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .wall-card {
+      background: #0f0d14;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .wall-card.bhagoda {
+      border-color: rgba(220, 68, 68, 0.5);
+      background: linear-gradient(160deg, #1b1214, #100c0e);
+    }
+    .wall-card.empty {
+      grid-column: 1 / -1;
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+    .wall-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .wall-meta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+    .wall-msg {
+      font-size: 12px;
+      color: #ff9494;
+      margin-top: 8px;
+    }
+    .wall-card.empty .wall-msg {
+      color: #e6d59a;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 0;
+    }
+
+    /* ================= 12. SHARE & FOOTER ================= */
+    .share-wrap {
+      text-align: center;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    /* ================= MOBILE RESPONSIVE ================= */
+    @media (max-width: 600px) {
+      .board-grid {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. UPAR TAG (CONFIG.mode ke hisaab se badlega) -->
+  <div id="modeTag" class="mode-tag mode-public">
+    Roz Raat 9 Baje Neelami — Aaj Janta Ka Din
+  </div>
+
+  <main class="container">
+
+    <!-- 2. BADA TITLE + SAMJHANE WALI LINE -->
+    <header class="hero">
+      <div class="hero-crown">👑</div>
+      <h1>Homepage Ki Neelami</h1>
+      <p class="hero-sub">
+        Roz raat <strong>9 baje IST</strong> sabse badi boli wala banta hai <strong>Aaj Ka Raja</strong>.
+        Boli lagana bilkul <strong>MUFT</strong> hai — paisa sirf jeetne wala dega!
+      </p>
+    </header>
+
+    <!-- 3. AAJ KA RAJA TAKHT -->
+    <section class="card throne-card" aria-label="Aaj Ka Raja">
+      <div class="throne-badge">👑 AAJ KA RAJA — 24 GHANTE TAKHT</div>
+
+      <div class="winner-logo-wrap" id="winnerLogoWrap">
+        <span class="winner-logo-placeholder">👑</span>
+      </div>
+
+      <h2 class="winner-name" id="winnerName">Yahan Tumhara Naam Hoga</h2>
+      <p class="winner-msg" id="winnerMsg">
+        Aaj raat 9 baje tak sabse badi boli lagao — apna naam, logo, message aur website button poore homepage par 24 ghante ke liye pao!
+      </p>
+
+      <a id="winnerLinkBtn" class="btn btn-gold" href="#bidSection" target="_blank" rel="noopener noreferrer">
+        🌐 Raja Ki Website Dekho
+      </a>
+
+      <!-- 5. MERA FARMAAN POSTER BANAO BUTTON -->
+      <div class="farmaan-area">
+        <button id="farmaanBtn" class="btn btn-outline" type="button">
+          🖼️ Mera Farmaan Poster Banao
+        </button>
+        <p class="farmaan-hint">1080×1350 Instagram Story PNG seedha download hoga</p>
+      </div>
+    </section>
+
+    <!-- 4. ABHI KI SABSE BADI BOLI + ULTA TIMER -->
+    <section class="card" aria-label="Live Boli Board">
+      <div class="board-grid">
+        <div class="board-box">
+          <div class="board-label">Abhi Ki Sabse Badi Boli</div>
+          <div class="board-value" id="currentBidText">Rs 1</div>
+          <div class="board-sub" id="currentBidderText">Abhi koi boli nahi — pehle bano!</div>
+        </div>
+        <div class="board-box">
+          <div class="board-label">Raat 9 Baje IST Tak Samay</div>
+          <div class="board-value timer-value" id="countdownTimer">00:00:00</div>
+          <div class="board-sub">Aakhri 10 min me boli = +10 min extra</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BOLI FORM (FORMSUBMIT AJAX) -->
+    <section class="card" id="bidSection" aria-label="Boli Lagao Form">
+      <h2 class="section-title">Apni Boli Lagao</h2>
+      <p class="section-sub">Boli lagana 100% muft hai. Jeetne par hi Instagram par UPI link aayega.</p>
+
+      <form id="bidForm" class="bid-form" novalidate>
+        <div class="field">
+          <label for="naam">Tumhara Naam / Brand Ka Naam *</label>
+          <input type="text" id="naam" name="naam" placeholder="Jaise: Rahul ya Chai Adda" required />
+        </div>
+
+        <div class="field">
+          <label for="instagram">Instagram Username *</label>
+          <input type="text" id="instagram" name="instagram" placeholder="Jaise: @tumhara_handle" required />
+        </div>
+
+        <div class="field">
+          <label for="boli">Boli Rakam (Rs me) *</label>
+          <input type="number" id="boli" name="boli_rupees" min="1" step="1" placeholder="Abhi ki boli se zyada rakam" required />
+          <p class="form-hint" id="minBidHint">Pehli boli sirf Rs 1 se shuru karo!</p>
+        </div>
+
+        <div class="field">
+          <label for="message">Homepage Message (24 ghante dikhega) *</label>
+          <textarea id="message" name="message" maxlength="160" placeholder="Apna message, promo line ya shoutout likho (ganda message nahi chalega)..." required></textarea>
+        </div>
+
+        <button type="submit" id="submitBidBtn" class="btn btn-gold" style="max-width:100%;">
+          🔥 Boli Lagao (Muft Hai)
+        </button>
+
+        <div id="formStatus" class="form-status" role="status"></div>
+      </form>
+    </section>
+
+    <!-- 7. KAISE CHALTA HAI (3 KADAM) -->
+    <section class="card" aria-label="Kaise Chalta Hai">
+      <h2 class="section-title">Kaise Chalta Hai?</h2>
+      <p class="section-sub">Sirf 3 aasan kadam me poore homepage ka raja bano</p>
+      <div class="steps-grid">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <h3>Muft Boli Lagao</h3>
+          <p>Rs 1 se upar apni rakam aur message bhar kar submit karo.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <h3>9 Baje Faisla</h3>
+          <p>Raat 9 baje IST sabse badi boli wala jeetega; message check ke baad UPI link milega.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <h3>24 Ghante Raj</h3>
+          <p>Payment hote hi tumhara naam, logo, message aur button poore din homepage par!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. BRAND WALA DABBA -->
+    <section class="card brand-box" aria-label="Brands Ke Liye">
+      <h2>Brand ho? Yeh jagah tumhare prachar ke liye hai</h2>
+      <p>
+        Chhote brand, startup, cafe ya creator ho? 24 ghante ke liye apna logo, offer message aur direct website button sabse upar lagao.
+      </p>
+      <a href="#bidSection" class="btn btn-gold">🚀 Apna Brand Boli Me Daalo</a>
+    </section>
+
+    <!-- 9. SAAF NIYAM LIST -->
+    <section class="card" aria-label="Saaf Niyam">
+      <h2 class="section-title">Saaf Niyam</h2>
+      <p class="section-sub">Neelami se pehle zaroor padh lein</p>
+      <ul class="rules-list">
+        <li>✅ Boli lagana bilkul <strong>muft</strong> hai — paisa sirf jeetne wala dega.</li>
+        <li>⏰ Jeetne wale ko <strong>2 ghante</strong> me payment karni hogi, warna dusri sabse badi boli wala raja banega aur pehla <strong>Bhagoda Raja</strong> deewaar par jayega.</li>
+        <li>🔥 Aakhri <strong>10 minute</strong> me koi nayi boli lagi toh neelami ka samay <strong>+10 minute</strong> badh jayega.</li>
+        <li>🛡️ Message payment se pehle check hoga — koi gaali, hate speech ya ganda message nahi lagega.</li>
+        <li>⚖️ <strong>Ye jua nahi hai:</strong> yahan koi lottery ya cash prize nahi hai — sirf 24 ghante ke liye homepage ki jagah bik rahi hai.</li>
+      </ul>
+    </section>
+
+    <!-- 10. PURANE RAJA DEEWAAR -->
+    <section class="card" aria-label="Purane Raja Deewaar">
+      <h2 class="section-title">🏆 Purane Raja Deewaar</h2>
+      <p class="section-sub">Jo is takht par pehle raj kar chuke hain</p>
+      <div id="pastWinnersGrid" class="wall-grid"></div>
+    </section>
+
+    <!-- 11. BHAGODA RAJA DEEWAAR -->
+    <section class="card" aria-label="Bhagoda Raja Deewaar">
+      <h2 class="section-title">🏃‍♂️ Bhagoda Raja Deewaar</h2>
+      <p class="section-sub">Jinhone boli jeeti, par 2 ghante me payment nahi ki</p>
+      <div id="bhagodaGrid" class="wall-grid"></div>
+    </section>
+
+    <!-- 12. WHATSAPP SHARE BUTTON -->
+    <section class="card share-wrap" aria-label="WhatsApp Share">
+      <h2 class="section-title">Dosto Ko Challenge Do</h2>
+      <p class="section-sub">Group me share karo aur dekho kisme dam hai Raja banne ka</p>
+      <a id="waShareBtn" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+        📲 WhatsApp Par Share Karo
+      </a>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 Homepage Ki Neelami • Roz Raat 9 Baje IST</p>
+    </footer>
+  </main>
+
+  <script>
+    /* =====================================================================
+     * 13. CONFIG OBJECT (ROZ RAAT 9 BAJE SIRF YAHAN BADLAAV KAREIN)
+     * ---------------------------------------------------------------------
+     * - mode: "public" (Janta ka din) ya "brand" (Brand vs Janta laal-sunehra tag)
+     * - winnerName: Aaj ke Raja ka naam (khaali "" chhodne par placeholder dikhega)
+     * - winnerMsg: Raja ka message jo 24 ghante homepage par dikhega
+     * - winnerLogo: Logo/photo URL (khaali "" hone par 👑 dikhega)
+     * - winnerLink: Raja ki website/Instagram link (button par khulega)
+     * - currentBid: Abhi ki sabse badi boli (number me, jaise 1 ya 500)
+     * - currentBidder: Abhi sabse badi boli lagane wale ka naam/handle
+     * - pastWinners: Purane Raja [{ name: "Aarav", date: "19 Dec", bid: 1200 }]
+     * - bhagode: Jo jeetkar paise na dein [{ name: "Rah**l", date: "20 Dec", bid: 500 }]
+     * ===================================================================== */
+    const CONFIG = {
+      mode: "public", // "public" ya "brand"
+      winnerName: "",
+      winnerMsg: "Aaj raat 9 baje tak sabse badi boli lagao — apna naam, logo, message aur website button poore homepage par 24 ghante ke liye pao!",
+      winnerLogo: "",
+      winnerLink: "#bidSection",
+      currentBid: 1,
+      currentBidder: "",
+      pastWinners: [
+        // Example:
+        // { name: "Aarav Sharma", date: "19 Dec", bid: 750 }
+      ],
+      bhagode: [
+        // Example:
+        // { name: "Rah**l", date: "20 Dec", bid: 500 }
+      ]
+    };
+
+    /* ================= HELPER: SAFE HTML ================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ================= 1. MODE TAG RENDER ================= */
+    (function renderModeTag() {
+      const tag = document.getElementById("modeTag");
+      if (!tag) return;
+      const isBrand = String(CONFIG.mode || "public").toLowerCase() === "brand";
+      if (isBrand) {
+        tag.className = "mode-tag mode-brand";
+        tag.textContent = "Aaj Brand vs Janta Hai — Brand Walo, Takkar Do!";
+      } else {
+        tag.className = "mode-tag mode-public";
+        tag.textContent = "Roz Raat 9 Baje Neelami — Aaj Janta Ka Din";
+      }
+    })();
+
+    /* ================= 3. AAJ KA RAJA TAKHT RENDER ================= */
+    (function renderThrone() {
+      const nameEl = document.getElementById("winnerName");
+      const msgEl = document.getElementById("winnerMsg");
+      const logoWrap = document.getElementById("winnerLogoWrap");
+      const linkBtn = document.getElementById("winnerLinkBtn");
+
+      const cleanName = (CONFIG.winnerName || "").trim();
+      const hasWinner = cleanName.length > 0;
+
+      nameEl.textContent = hasWinner ? cleanName : "Yahan Tumhara Naam Hoga";
+      if (CONFIG.winnerMsg && CONFIG.winnerMsg.trim().length > 0) {
+        msgEl.textContent = CONFIG.winnerMsg.trim();
+      }
+
+      if (CONFIG.winnerLogo && CONFIG.winnerLogo.trim().length > 0) {
+        const img = document.createElement("img");
+        img.src = CONFIG.winnerLogo.trim();
+        img.alt = cleanName || "Raja Logo";
+        img.onerror = function () {
+          logoWrap.innerHTML = '<span class="winner-logo-placeholder">👑</span>';
+        };
+        logoWrap.innerHTML = "";
+        logoWrap.appendChild(img);
+      }
+
+      const link = (CONFIG.winnerLink || "").trim();
+      if (hasWinner && link && link !== "#bidSection") {
+        linkBtn.href = link;
+        linkBtn.target = "_blank";
+        linkBtn.textContent = "🌐 Raja Ki Website Dekho";
+      } else {
+        linkBtn.href = "#bidSection";
+        linkBtn.removeAttribute("target");
+        linkBtn.textContent = "🔥 Boli Lagao Aur Raja Bano";
+      }
+    })();
+
+    /* ================= 4. BOARD & IST 9 PM COUNTDOWN ================= */
+    (function renderBoardAndTimer() {
+      const bidEl = document.getElementById("currentBidText");
+      const bidderEl = document.getElementById("currentBidderText");
+      const timerEl = document.getElementById("countdownTimer");
+      const boliInput = document.getElementById("boli");
+      const minBidHint = document.getElementById("minBidHint");
+
+      const currentBid = Number(CONFIG.currentBid) > 0 ? Math.floor(Number(CONFIG.currentBid)) : 1;
+      const hasBidder = (CONFIG.currentBidder || "").trim().length > 0;
+      const minNextBid = hasBidder ? currentBid + 1 : 1;
+
+      bidEl.textContent = `Rs ${currentBid}`;
+      bidderEl.textContent = (CONFIG.currentBidder || "").trim()
+        ? `Aage hain: ${CONFIG.currentBidder.trim()}`
+        : "Abhi koi boli nahi — pehle bano!";
+
+      boliInput.min = String(minNextBid);
+      boliInput.placeholder = `Kam se kam Rs ${minNextBid}`;
+      minBidHint.textContent = hasBidder ? `Abhi ki boli Rs ${currentBid} hai — kam se kam Rs ${minNextBid} lagao.` : "Pehli boli sirf Rs 1 se shuru karo!";
+
+      function updateISTCountdown() {
+        const now = new Date();
+        // Current time in IST (UTC + 5:30)
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        const istOffsetMs = 5.5 * 60 * 60 * 1000;
+        const istNow = new Date(utcMs + istOffsetMs);
+
+        // Next 9:00 PM IST target
+        const target = new Date(istNow);
+        target.setHours(21, 0, 0, 0);
+        if (istNow >= target) {
+          target.setDate(target.getDate() + 1);
+        }
+
+        const diffSec = Math.max(0, Math.floor((target - istNow) / 1000));
+        const hrs = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+        const mins = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+        const secs = String(diffSec % 60).padStart(2, "0");
+        timerEl.textContent = `${hrs}:${mins}:${secs}`;
+      }
+
+      updateISTCountdown();
+      setInterval(updateISTCountdown, 1000);
+    })();
+
+    /* ================= 5. FARMAAN POSTER (1080x1350 CANVAS PNG) ================= */
+    (function setupFarmaanPoster() {
+      const btn = document.getElementById("farmaanBtn");
+      if (!btn) return;
+
+      function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = String(text).split(" ");
+        let line = "";
+        let currY = y;
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line + words[i] + " ";
+          if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+            ctx.fillText(line.trim(), x, currY);
+            line = words[i] + " ";
+            currY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        ctx.fillText(line.trim(), x, currY);
+        return currY;
+      }
+
+      btn.addEventListener("click", function () {
+        const rawName = (CONFIG.winnerName || "").trim();
+        const isPlaceholder = rawName.length === 0;
+        const displayName = isPlaceholder ? "YAHAN TUMHARA NAAM HOGA" : rawName.toUpperCase();
+        const displayBid = isPlaceholder
+          ? "Rs 1 se boli shuru"
+          : `Rs ${CONFIG.currentBid || 1} me poora homepage kharida`;
+
+        const today = new Date().toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1350;
+        const ctx = canvas.getContext("2d");
+
+        // Dark background
+        const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
+        bg.addColorStop(0, "#09090d");
+        bg.addColorStop(0.5, "#171321");
+        bg.addColorStop(1, "#07070a");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        // Soft golden glow
+        const glow = ctx.createRadialGradient(540, 290, 20, 540, 290, 320);
+        glow.addColorStop(0, "rgba(212, 175, 55, 0.3)");
+        glow.addColorStop(1, "rgba(212, 175, 55, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 1080, 700);
+
+        // Double sunehra border
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 10;
+        ctx.strokeRect(42, 42, 996, 1266);
+        ctx.strokeStyle = "rgba(249, 226, 125, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(62, 62, 956, 1226);
+
+        ctx.textAlign = "center";
+
+        // Taaj
+        ctx.font = "130px serif";
+        ctx.fillText("👑", 540, 290);
+
+        // Header
+        ctx.fillStyle = "#f9e27d";
+        ctx.font = "bold 46px system-ui, -apple-system, sans-serif";
+        ctx.fillText("AAJ KA RAJA", 540, 405);
+        ctx.fillStyle = "#d4af37";
+        ctx.fillRect(360, 435, 360, 4);
+
+        // Name
+        ctx.fillStyle = "#ffffff";
+        ctx.font = isPlaceholder
+          ? "bold 62px system-ui, -apple-system, sans-serif"
+          : "bold 88px system-ui, -apple-system, sans-serif";
+        const endY = wrapText(ctx, displayName, 540, 585, 860, isPlaceholder ? 82 : 102);
+
+        // Amount box
+        const boxY = Math.max(endY + 95, 760);
+        ctx.fillStyle = "rgba(212, 175, 55, 0.14)";
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(120, boxY, 840, 125, 22);
+        } else {
+          ctx.rect(120, boxY, 840, 125);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f9e27d";
+        ctx.font = "bold 42px system-ui, -apple-system, sans-serif";
+        ctx.fillText(displayBid, 540, boxY + 76);
+
+        // Date
+        ctx.fillStyle = "#c9c3b2";
+        ctx.font = "500 34px system-ui, -apple-system, sans-serif";
+        ctx.fillText(today, 540, 1085);
+
+        // Footer
+        ctx.fillStyle = "#d4af37";
+        ctx.font = "bold 40px system-ui, -apple-system, sans-serif";
+        ctx.fillText("Homepage Ki Neelami", 540, 1185);
+        ctx.fillStyle = "#9c947e";
+        ctx.font = "400 24px system-ui, -apple-system, sans-serif";
+        ctx.fillText("Roz Raat 9 Baje IST", 540, 1228);
+
+        const link = document.createElement("a");
+        const safeName = (isPlaceholder ? "farmaan" : rawName)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-");
+        link.download = `homepage-ki-neelami-${safeName}.png`;
+        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+    })();
+
+    /* ================= 6. BOLI FORM SUBMIT (FORMSUBMIT AJAX) ================= */
+    (function setupBidForm() {
+      const form = document.getElementById("bidForm");
+      const statusEl = document.getElementById("formStatus");
+      const submitBtn = document.getElementById("submitBidBtn");
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        statusEl.className = "form-status";
+        statusEl.textContent = "";
+
+        const naam = document.getElementById("naam").value.trim();
+        const instagram = document.getElementById("instagram").value.trim();
+        const boliNum = Math.floor(Number(document.getElementById("boli").value));
+        const message = document.getElementById("message").value.trim();
+        const currentBid = Number(CONFIG.currentBid) > 0 ? Math.floor(Number(CONFIG.currentBid)) : 1;
+
+        if (!naam || !instagram || !message || !Number.isFinite(boliNum)) {
+          statusEl.className = "form-status error";
+          statusEl.textContent = "Sabhi zaroori boxes sahi se bharo!";
+          return;
+        }
+        const hasBidder = (CONFIG.currentBidder || "").trim().length > 0;
+        if (hasBidder ? boliNum <= currentBid : boliNum < 1) {
+          statusEl.className = "form-status error";
+          statusEl.textContent = hasBidder ? `Boli abhi ki rakam (Rs ${currentBid}) se zyada honi chahiye!` : "Boli kam se kam Rs 1 honi chahiye!";
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Boli bhej rahe hain...";
+
+        try {
+          const response = await fetch("https://formsubmit.co/ajax/noble02487@gmail.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              _subject: `Nayi Boli: Rs ${boliNum} - ${naam}`,
+              naam: naam,
+              instagram: instagram,
+              boli_rupees: boliNum,
+              message: message
+            })
+          });
+
+          if (!response.ok) {
+            throw new Error("Server error");
+          }
+
+          statusEl.className = "form-status success";
+          statusEl.textContent = "Boli lag gayi! Jeetne par hum Instagram par UPI link bhejenge.";
+          form.reset();
+        } catch (err) {
+          statusEl.className = "form-status error";
+          statusEl.textContent = "Boli nahi ja saki — internet check karke dobara koshish karo.";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "🔥 Boli Lagao (Muft Hai)";
+        }
+      });
+    })();
+
+    /* ================= 10. PURANE RAJA DEEWAAR ================= */
+    (function renderPastWinners() {
+      const grid = document.getElementById("pastWinnersGrid");
+      const list = Array.isArray(CONFIG.pastWinners) ? CONFIG.pastWinners : [];
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="wall-card empty">
+            <p class="wall-msg">Pehli neelami abhi baaki hai — pehla Raja banne ka mauka!</p>
+          </div>
+        `;
+        return;
+      }
+      grid.innerHTML = list
+        .map(
+          (w) => `
+          <div class="wall-card">
+            <div class="wall-name">👑 ${escapeHtml(w.name || "Raja")}</div>
+            <div class="wall-meta">${escapeHtml(w.date || "")} • Rs ${escapeHtml(w.bid || 0)}</div>
+          </div>
+        `
+        )
+        .join("");
+    })();
+
+    /* ================= 11. BHAGODA RAJA DEEWAAR ================= */
+    (function renderBhagode() {
+      const grid = document.getElementById("bhagodaGrid");
+      const list = Array.isArray(CONFIG.bhagode) ? CONFIG.bhagode : [];
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="wall-card empty">
+            <p class="wall-msg">Abhi koi bhagoda nahi — pehla mat banna!</p>
+          </div>
+        `;
+        return;
+      }
+      grid.innerHTML = list
+        .map(
+          (b) => `
+          <div class="wall-card bhagoda">
+            <div class="wall-name">${escapeHtml(b.name || "Unknown")}</div>
+            <div class="wall-meta">${escapeHtml(b.date || "")} • Rs ${escapeHtml(b.bid || 0)}</div>
+            <p class="wall-msg">Boli jeeti, paisa nahi diya — taaj chhin gaya</p>
+          </div>
+        `
+        )
+        .join("");
+    })();
+
+    /* ================= 12. WHATSAPP SHARE BUTTON ================= */
+    (function setupWhatsAppShare() {
+      const waBtn = document.getElementById("waShareBtn");
+      if (!waBtn) return;
+      const text = `Homepage Ki Neelami chal rahi hai! Roz raat 9 baje sabse badi boli wala 24 ghante tak Aaj Ka Raja banta hai (boli lagana muft hai). Dekho kisme dam hai: ${window.location.href}`;
+      waBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    })();
+  </script>
+</body>
+</html>
