@@ -729,8 +729,8 @@
         // { name: "Aarav Sharma", date: "19 Dec", bid: 750 }
       ],
       bhagode: [
-        // Example:
-        // { name: "Rah**l", date: "20 Dec", bid: 500 }
+        { name: "Abhishek Phukan (DEMO)", date: "20 Dec", bid: 10, photo: "king-abhi.jpg",
+          msg: "Apni hi website par ₹10 ki boli, raja bane, phir payment ke naam par bhaag gaye! Takht mila, taaj mila, bas ₹10 nahi mile 😂 Crown taken away — sharam free me mili. (Demo hai, asal me paisa de diya tha!)" }
       ]
     };
 
@@ -1130,9 +1130,10 @@
         .map(
           (b) => `
           <div class="wall-card bhagoda">
-            <div class="wall-name">${escapeHtml(b.name || "Unknown")}</div>
-            <div class="wall-meta">${escapeHtml(b.date || "")} • Rs ${escapeHtml(b.bid || 0)}</div>
-            <p class="wall-msg">Won the bid, didn't pay — crown taken away</p>
+            ${b.photo ? `<img src="${escapeHtml(b.photo)}" alt="${escapeHtml(b.name || "")}" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:3px solid #b81d24;filter:grayscale(60%);margin-bottom:10px" />` : ""}
+            <div class="wall-name">🏃 ${escapeHtml(b.name || "Unknown")}</div>
+            <div class="wall-meta">${escapeHtml(b.date || "")} • Won at ₹${escapeHtml(b.bid || 0)} • Payment: GAYAB 👻</div>
+            <p class="wall-msg">${escapeHtml(b.msg || "Won the bid, didn't pay — crown taken away")}</p>
           </div>
         `
         )
