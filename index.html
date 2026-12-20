@@ -567,6 +567,17 @@
           <textarea id="message" name="message" maxlength="160" placeholder="Write your message, promo line or shoutout (no offensive messages)..." required></textarea>
         </div>
 
+        <div class="field">
+          <label for="photo">Your Photo / Brand Logo Link (optional)</label>
+          <input type="url" id="photo" name="photo_logo_url" placeholder="Paste your photo or logo image link (https://...)" />
+          <p class="form-hint">Your photo/logo will shine on the throne if you win! No link? Send your photo on Instagram DM after winning.</p>
+        </div>
+
+        <div class="field">
+          <label for="website">Your Website / Page Link (optional)</label>
+          <input type="url" id="website" name="website_url" placeholder="e.g. https://yourshop.com or your Instagram profile" />
+        </div>
+
         <button type="submit" id="submitBidBtn" class="btn btn-gold" style="max-width:100%;">
           🔥 Place Bid (It's Free)
         </button>
@@ -673,7 +684,7 @@
       mode: "public", // "public" ya "brand"
       winnerName: "Abhishek Phukan",
       winnerMsg: "I'm the owner of this page 😁🔥",
-      winnerLogo: "",
+      winnerLogo: "king-abhi.jpg",
       winnerLink: "https://instagram.com/kahani.wala.toons",
       currentBid: 10,
       currentBidder: "Abhishek Phukan",
@@ -966,7 +977,9 @@
               naam: naam,
               instagram: instagram,
               boli_rupees: boliNum,
-              message: message
+              message: message,
+              photo_logo_url: document.getElementById("photo").value.trim(),
+              website_url: document.getElementById("website").value.trim()
             })
           });
 
