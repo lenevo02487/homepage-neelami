@@ -494,6 +494,18 @@
         max-width: 100%;
       }
     }
+
+    /* ===== LIVE ANIMATIONS ===== */
+    @keyframes floatCrown {0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+    @keyframes goldShine {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    @keyframes throneGlow {0%,100%{box-shadow:0 0 18px rgba(245,197,24,.25)}50%{box-shadow:0 0 42px rgba(245,197,24,.55)}}
+    @keyframes coinFall {0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(105vh) rotate(540deg)}}
+    @keyframes pulseBtn {0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+    .winner-logo-wrap img, .winner-logo-wrap .crown-emoji {animation:floatCrown 3s ease-in-out infinite}
+    h1 {background:linear-gradient(90deg,#f9e27d,#d4af37,#fff3b0,#d4af37);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldShine 4s linear infinite}
+    #submitBidBtn {animation:pulseBtn 1.8s ease-in-out infinite}
+    .coin {position:fixed;top:-40px;z-index:1;pointer-events:none;animation:coinFall linear infinite;opacity:.85}
+    @media (prefers-reduced-motion: reduce){.coin{display:none}*{animation:none!important}}
   </style>
 </head>
 <body>
@@ -729,7 +741,7 @@
         // { name: "Aarav Sharma", date: "19 Dec", bid: 750 }
       ],
       bhagode: [
-        { name: "Abhishek Phukan (DEMO)", date: "20 Dec", bid: 10, photo: "king-abhi.jpg",
+        { name: "Abhishek Phukan (DEMO)", date: "20 Dec", bid: 10, photo: "king-blur.jpg",
           msg: "Apni hi website par ₹10 ki boli, raja bane, phir payment ke naam par bhaag gaye! Takht mila, taaj mila, bas ₹10 nahi mile 😂 Crown taken away — sharam free me mili. (Demo hai, asal me paisa de diya tha!)" }
       ]
     };
@@ -1146,6 +1158,19 @@
       if (!waBtn) return;
       const text = `The Homepage Auction is live! Every night at 9 PM, the highest bidder becomes Today's King for 24 hours (bidding is free). See who has what it takes: ${window.location.href}`;
       waBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    })();
+
+    (function coinRain(){
+      const icons=['🪙','👑','✨','💰'];
+      for(let i=0;i<16;i++){
+        const s=document.createElement('span');s.className='coin';
+        s.textContent=icons[i%icons.length];
+        s.style.left=(Math.random()*100)+'vw';
+        s.style.fontSize=(14+Math.random()*16)+'px';
+        s.style.animationDuration=(7+Math.random()*8)+'s';
+        s.style.animationDelay=(-Math.random()*10)+'s';
+        document.body.appendChild(s);
+      }
     })();
   </script>
 </body>
