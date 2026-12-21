@@ -885,13 +885,13 @@
         return currY;
       }
 
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", async function () {
         const rawName = (CONFIG.winnerName || "").trim();
         const isPlaceholder = rawName.length === 0;
         const displayName = isPlaceholder ? "YOUR NAME WILL BE HERE" : rawName.toUpperCase();
         const displayBid = isPlaceholder
-          ? "Bidding starts at ₹1"
-          : `Bought the entire homepage for ₹${CONFIG.currentBid || 1}`;
+          ? "Bidding starts at just one rupee"
+          : "King of the Homepage for 24 Hours";
 
         const today = new Date().toLocaleDateString("en-IN", {
           day: "numeric",
@@ -929,26 +929,38 @@
 
         ctx.textAlign = "center";
 
-        // Taaj
-        ctx.font = "130px serif";
-        ctx.fillText("👑", 540, 290);
+        // Taaj + logo/photo
+        ctx.font = "90px serif";
+        ctx.fillText("👑", 540, 180);
+        if (CONFIG.winnerLogo) {
+          try {
+            const logoImg = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = CONFIG.winnerLogo; });
+            ctx.save();
+            ctx.beginPath(); ctx.arc(540, 330, 105, 0, Math.PI * 2); ctx.clip();
+            const sc = Math.max(210 / logoImg.width, 210 / logoImg.height);
+            ctx.drawImage(logoImg, 540 - logoImg.width * sc / 2, 330 - logoImg.height * sc / 2, logoImg.width * sc, logoImg.height * sc);
+            ctx.restore();
+            ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 6;
+            ctx.beginPath(); ctx.arc(540, 330, 105, 0, Math.PI * 2); ctx.stroke();
+          } catch (e) {}
+        }
 
         // Header
         ctx.fillStyle = "#f9e27d";
         ctx.font = "bold 46px system-ui, -apple-system, sans-serif";
-        ctx.fillText("TODAY'S KING", 540, 405);
+        ctx.fillText("TODAY'S KING", 540, 505);
         ctx.fillStyle = "#d4af37";
-        ctx.fillRect(360, 435, 360, 4);
+        ctx.fillRect(360, 535, 360, 4);
 
         // Name
         ctx.fillStyle = "#ffffff";
         ctx.font = isPlaceholder
           ? "bold 62px system-ui, -apple-system, sans-serif"
           : "bold 88px system-ui, -apple-system, sans-serif";
-        const endY = wrapText(ctx, displayName, 540, 585, 860, isPlaceholder ? 82 : 102);
+        const endY = wrapText(ctx, displayName, 540, 660, 860, isPlaceholder ? 82 : 102);
 
         // Amount box
-        const boxY = Math.max(endY + 95, 760);
+        const boxY = Math.max(endY + 70, 830);
         ctx.fillStyle = "rgba(212, 175, 55, 0.14)";
         ctx.strokeStyle = "#d4af37";
         ctx.lineWidth = 3;
